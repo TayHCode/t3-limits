@@ -1,6 +1,0 @@
-{
-  "exclude": [],
-  "approvals": [],
-  "quickstart": [{"file":"README.md","line":10,"argv":["python3","-m","unittest","discover","-s","tests"]}],
-  "checks": [{"role":"tests","argv":["python3","-m","unittest","discover","-s","tests"]}]
-}

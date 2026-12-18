@@ -1,2 +1,7 @@
 # Contributing
-Run the offline checks in README.md. Include a synthetic regression case for fixes. Keep live account data out of pull requests.
+
+Use synthetic data and run the offline checks with Python 3 and Node 22.4+.
+
+```sh
+python3 -m unittest discover -s tests
+```

@@ -1,13 +1,18 @@
 import unittest
-from datetime import datetime, timezone
-from scripts.limits import report
+import json
+import subprocess
 
 
 class Limits(unittest.TestCase):
     def render(self, *windows):
         provider = dict(driver="sample", enabled=True, usageLimits=dict(windows=windows),
                         auth="private")
-        return "\n".join(report(dict(providers=[provider]), datetime(2026, 1, 1, tzinfo=timezone.utc)))
+        return subprocess.check_output([
+            "node", "--input-type=module", "-e",
+            """import {report} from './skills/t3-limits/limits.mjs'
+            import {readFileSync} from 'node:fs'
+            console.log(report(JSON.parse(readFileSync(0)), Date.UTC(2026, 0, 1)))"""
+        ], input=json.dumps([provider]), text=True)
 
     def test_pools(self):
         output = self.render(dict(id="session", usedPercent=0), dict(id="week", usedPercent=94.6))
@@ -29,4 +34,4 @@ class Limits(unittest.TestCase):
 
     def test_reset(self):
         output = self.render(dict(id="week", usedPercent=100, resetsAt="2026-01-02T01:00:00+01:00"))
-        self.assertIn("0% left  reset 2026-01-02 00:00:00+00:00", output)
+        self.assertIn("0% left  reset 2026-01-02T00:00:00.000Z", output)
